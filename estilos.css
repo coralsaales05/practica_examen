@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background-color: #f7c6d9; /* Fondo rosa */
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222222;
+  line-height: 1.45;
+}
+
+/* Cabecera y título principal */
+.cabecera {
+  max-width: 960px;
+  margin: 0 auto 18px auto;
+}
+
+.cabecera h1 {
+  margin: 0 0 14px 0;
+  color: #15803d;
+  font-weight: bold;
+  font-size: 1.8rem; /* Con fuentes de píxel conviene usar un tamaño algo menor porque son anchas */
+  font-family: "Press Start 2P", Consolas, "Courier New", monospace;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-shadow: 4px 4px 0px #86efac;
+}
+
+.cabecera p {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+/* Menú de navegación */
+.menu {
+  max-width: 460px;
+  margin: 0 auto 24px auto;
+  padding: 10px 18px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-around;
+  gap: 12px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #1f5fa8;
+  font-weight: 500;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+/* Contenedor principal */
+.contenedor {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Tarjetas de cada revista */
+.revista {
+  background-color: #f9d8e5;
+  border: 3px solid #c92a6d;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Alternancia de posición de la imagen */
+.revista-derecha .revista-imagen {
+  order: 2;
+}
+
+.revista-derecha .revista-contenido {
+  order: 1;
+}
+
+.revista-izquierda .revista-imagen {
+  order: 1;
+}
+
+.revista-izquierda .revista-contenido {
+  order: 2;
+}
+
+.revista-contenido {
+  flex: 1;
+}
+
+.revista-contenido h2 {
+  margin: 0 0 10px 0;
+  color: #b5175b;
+  font-size: 1.35rem;
+}
+
+.revista-contenido p {
+  margin: 0 0 10px 0;
+  font-size: 0.95rem;
+}
+
+/* Portadas enlazadas */
+.revista-imagen img {
+  display: block;
+  width: 190px;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #999999;
+}
+
+/* Botón con entidad &#x2bb4; para volver arriba */
+.volver-arriba {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 6px;
+  background-color: #ffffff;
+  color: #2b6cb0;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transform: rotate(90deg); /* Ajusta la orientación si el glifo apunta a un lado */
+}
+
+.volver-arriba:hover {
+  background-color: #edf2f7;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 700px) {
+  .revista {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .revista-derecha .revista-imagen,
+  .revista-izquierda .revista-imagen,
+  .revista-derecha .revista-contenido,
+  .revista-izquierda .revista-contenido {
+    order: initial;
+  }
+
+  .revista-imagen img {
+    width: 100%;
+    max-width: 240px;
+  }
+}
